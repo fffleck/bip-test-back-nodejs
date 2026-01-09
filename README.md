@@ -46,3 +46,11 @@ O objetivo é entregar uma solução funcional ponta a ponta que corrija uma fal
 O serviço de transferência no módulo EJB (`BeneficioEjbService`) possui falhas graves:
 * **Problema:** O método não valida saldo disponível e não utiliza mecanismos de controle de concorrência. Isso permite que múltiplas requisições simultâneas gerem saldos negativos ou inconsistentes.
 * **Expectativa:** Implementar validações de negócio, garantir a transacional
+
+
+
+## Como rodar o projeto
+
+1. docker-compose up --build
+2. cd services/pix-api-java && mvn test
+3. cd services/pix-processor && npm test
