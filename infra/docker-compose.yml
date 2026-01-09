@@ -1,26 +1,36 @@
-version: "3.9"
+version: '3.8'
 
 services:
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  pix-api-java:
+    build: ../services/pix-api-java
+    depends_on:
+      - rabbitmq
+      - postgres
+
+  pix-api-node:
+    build: ../services/pix-api-node
+    depends_on:
+      - rabbitmq
+      - pix-api-java
+
+  pix-processor:
+    build: ../services/pix-processor
+    depends_on:
+      - rabbitmq
+      - pix-api-java
+
   postgres:
     image: postgres:15
     environment:
       POSTGRES_DB: pix
       POSTGRES_USER: pix
       POSTGRES_PASSWORD: pix
-
-  mongo:
-    image: mongo:6
-
-  kafka:
-    image: bitnami/kafka:latest
-
-  rabbitmq:
-    image: rabbitmq:3-management
-
-  pix-api-java:
-    build: services/pix-api-java
-    depends_on: [postgres, kafka]
-
-  pix-api-node:
-    build: services/pix-api-node
-    depends_on: [mongo, kafka]
+    ports:
+      - "5432:5432"
